@@ -21,12 +21,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v6.1.0
         with:
           fetch-depth: 0
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v5
+        uses: actions/setup-dotnet@v5.4.0
 
       - name: Test
         run: dotnet test --configuration ${{ env.Configuration }}
@@ -36,14 +36,14 @@ jobs:
           dotnet pack src/Meziantou.ShardedTest --configuration ${{ env.Configuration }} --output ./artifacts
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v6.0.0
         with:
           name: nuget-packages
           path: ./artifacts/*.nupkg
 
       - name: NuGet login (OIDC → temp API key)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: nuget/login@v1
+        uses: nuget/login@v1.2.0
         id: nuget-login
         with:
           user: meziantou
